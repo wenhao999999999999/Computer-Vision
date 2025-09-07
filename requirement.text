@@ -1,0 +1,19 @@
+REM === 1) 切到项目目录 ===
+mkdir D:\code\AiProject\YOLO
+cd /d D:\code\AiProject\YOLO
+
+REM === 2) 创建并激活全新 Conda 环境（Python 3.10 较稳）===
+conda create -y -n yolo python=3.10
+conda activate yolo
+
+REM === 3) 选择匹配你显卡驱动的 PyTorch (默认装 CUDA 12.1 版) ===
+REM 如果你的驱动支持 CUDA 12.1（大多数新驱动都支持），用下面这一行：
+pip install --index-url https://download.pytorch.org/whl/cu121 torch torchvision torchaudio
+
+REM 如果上面失败（老驱动），试 CUDA 11.8：
+REM pip install --index-url https://download.pytorch.org/whl/cu118 torch torchvision torchaudio
+
+REM === 4) 安装 YOLO 及常用依赖（固定 numpy<2 避免你遇到的报错）===
+pip install "numpy<2" ultralytics==8.3.58 opencv-python tqdm matplotlib pandas
+
+REM === 5) 写入项目文件（见下方多段 copy 内容）===
